@@ -1,0 +1,325 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', 'Courier New', monospace;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: #000000;
+    color: #00ff41;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in-up {
+    animation: fadeInUp 1s ease-out;
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-matrix {
+    animation: matrix 20s linear infinite;
+  }
+  
+  .animate-terminal-cursor {
+    animation: cursor 1s infinite;
+  }
+  
+  .animate-glitch {
+    animation: glitch 2s infinite;
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    25% {
+      transform: translateY(-10px) rotate(2deg);
+    }
+    50% {
+      transform: translateY(-20px) rotate(0deg);
+    }
+    75% {
+      transform: translateY(-10px) rotate(-2deg);
+    }
+  }
+  
+  @keyframes matrix {
+    0% {
+      transform: translateY(-100vh);
+    }
+    100% {
+      transform: translateY(100vh);
+    }
+  }
+  
+  @keyframes cursor {
+    0%, 50% {
+      opacity: 1;
+    }
+    51%, 100% {
+      opacity: 0;
+    }
+  }
+  
+  @keyframes glitch {
+    0%, 100% {
+      transform: translate(0);
+    }
+    20% {
+      transform: translate(-2px, 2px);
+    }
+    40% {
+      transform: translate(-2px, -2px);
+    }
+    60% {
+      transform: translate(2px, 2px);
+    }
+    80% {
+      transform: translate(2px, -2px);
+    }
+  }
+  
+  /* Terminal-style scrollbar */
+  ::-webkit-scrollbar {
+    width: 12px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #000000;
+    border: 1px solid #00ff41;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #00ff41;
+    border-radius: 0;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: #00cc33;
+  }
+  
+  /* Terminal window effects */
+  .terminal-window {
+    box-shadow: 
+      0 0 20px rgba(0, 255, 65, 0.3),
+      inset 0 0 20px rgba(0, 255, 65, 0.1);
+  }
+  
+  /* Matrix rain effect */
+  .matrix-char {
+    color: #00ff41;
+    text-shadow: 0 0 10px #00ff41;
+    font-family: 'Courier New', monospace;
+  }
+  
+  /* Neon glow effects */
+  .neon-green {
+    color: #00ff41;
+    text-shadow: 
+      0 0 5px #00ff41,
+      0 0 10px #00ff41,
+      0 0 15px #00ff41,
+      0 0 20px #00ff41;
+  }
+  
+  .neon-cyan {
+    color: #00ffff;
+    text-shadow: 
+      0 0 5px #00ffff,
+      0 0 10px #00ffff,
+      0 0 15px #00ffff,
+      0 0 20px #00ffff;
+  }
+  
+  .neon-blue {
+    color: #0080ff;
+    text-shadow: 
+      0 0 5px #0080ff,
+      0 0 10px #0080ff,
+      0 0 15px #0080ff,
+      0 0 20px #0080ff;
+  }
+  
+  /* Terminal prompt styling */
+  .terminal-prompt {
+    color: #00ff41;
+  }
+  
+  .terminal-prompt::before {
+    content: "$ ";
+    color: #00ff41;
+  }
+  
+  /* Typing animation */
+  .typing::after {
+    content: "|";
+    animation: cursor 1s infinite;
+  }
+  
+  /* Command line styling */
+  .command-line {
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid #00ff41;
+    border-radius: 4px;
+    padding: 8px 12px;
+    margin: 4px 0;
+  }
+  
+  /* Hover effects for interactive elements */
+  .hover-glow:hover {
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.5);
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+  }
+  
+  /* Terminal button styling */
+  .terminal-button {
+    background: rgba(0, 255, 65, 0.1);
+    border: 1px solid #00ff41;
+    color: #00ff41;
+    font-family: 'JetBrains Mono', monospace;
+    transition: all 0.3s ease;
+  }
+  
+  .terminal-button:hover {
+    background: rgba(0, 255, 65, 0.2);
+    box-shadow: 0 0 15px rgba(0, 255, 65, 0.4);
+    transform: translateY(-1px);
+  }
+  
+  /* ASCII art styling */
+  .ascii-art {
+    font-family: 'Courier New', monospace;
+    white-space: pre;
+    line-height: 1;
+    color: #00ff41;
+  }
+  
+  /* Terminal window chrome */
+  .terminal-chrome {
+    background: linear-gradient(90deg, #333, #444);
+    border-bottom: 1px solid #00ff41;
+  }
+  
+  .terminal-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+  }
+  
+  .terminal-dot.red {
+    background: #ff5f56;
+  }
+  
+  .terminal-dot.yellow {
+    background: #ffbd2e;
+  }
+  
+  .terminal-dot.green {
+    background: #27ca3f;
+  }
+  
+  /* Code syntax highlighting */
+  .syntax-keyword {
+    color: #ff6b6b;
+  }
+  
+  .syntax-string {
+    color: #4ecdc4;
+  }
+  
+  .syntax-comment {
+    color: #6c7b7f;
+    font-style: italic;
+  }
+  
+  .syntax-function {
+    color: #ffe66d;
+  }
+  
+  /* Loading animation */
+  .loading-dots::after {
+    content: '';
+    animation: loading 1.5s infinite;
+  }
+  
+  @keyframes loading {
+    0% { content: ''; }
+    25% { content: '.'; }
+    50% { content: '..'; }
+    75% { content: '...'; }
+    100% { content: ''; }
+  }
+  
+  /* Responsive terminal styling */
+  @media (max-width: 768px) {
+    .terminal-window {
+      margin: 10px;
+      font-size: 12px;
+    }
+    
+    .command-line {
+      padding: 6px 8px;
+      font-size: 11px;
+    }
+  }
+  
+  /* Selection styling */
+  ::selection {
+    background: rgba(0, 255, 65, 0.3);
+    color: #ffffff;
+  }
+  
+  ::-moz-selection {
+    background: rgba(0, 255, 65, 0.3);
+    color: #ffffff;
+  }
+  
+  /* Focus styles */
+  input:focus,
+  textarea:focus,
+  button:focus {
+    outline: 2px solid #00ff41;
+    outline-offset: 2px;
+  }
+  
+  /* Terminal input styling */
+  .terminal-input {
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid #00ff41;
+    color: #00ff41;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  
+  .terminal-input::placeholder {
+    color: rgba(0, 255, 65, 0.5);
+  }
+  
+  .terminal-input:focus {
+    border-color: #00ff41;
+    box-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+  }
+}
